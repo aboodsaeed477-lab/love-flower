@@ -1,202 +1,142 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>LOVE FLOWER V1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For My Love ❤️</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#050403;overflow:hidden}
-canvas{width:100vw;height:100dvh;display:block;image-rendering:pixelated}
-#caption{
-position:fixed;bottom:25px;width:100%;text-align:center;
-color:#f6b7c9;font:15px Georgia;letter-spacing:5px;
-text-shadow:0 0 15px #ff477e;pointer-events:none
+*{box-sizing:border-box}
+body{
+margin:0;background:#090509;color:#fff;
+font-family:Georgia,serif;text-align:center;
+min-height:100vh;overflow-x:hidden;
 }
+header{padding:28px 12px 10px}
+h1{color:#ffabc5;font-size:30px;text-shadow:0 0 18px #f47ca7}
+.sub{color:#d5a6b5;font-style:italic}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;padding:15px 8px}
+nav button{
+background:#281522;color:#f5b5cb;border:1px solid #82465e;
+border-radius:22px;padding:11px 14px;font-size:12px;
+}
+nav button.active{background:#a83f68;color:white}
+main{max-width:520px;margin:15px auto;padding:15px}
+.page{
+display:none;background:linear-gradient(145deg,#25121f,#100a12);
+border:1px solid #744056;border-radius:22px;
+padding:30px 20px;min-height:350px;
+box-shadow:0 0 30px #66203c44;
+animation:appear .5s;
+}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.flower{font-size:65px;margin:12px}
+h2{color:#ffabc5;font-size:26px}
+p{color:#f2dce5;font-size:17px;line-height:1.9}
+.quote{color:#ffb7cd;font-style:italic;font-size:19px}
+.heart{color:#ff719e;font-size:30px}
+.next{
+background:#ad426d;color:white;border:0;border-radius:25px;
+padding:12px 28px;margin-top:20px;font-size:15px;
+}
+footer{color:#b78c9e;padding:25px;font-size:13px}
+.sparkle{color:#ff9fbd}
 </style>
 </head>
 <body>
-<canvas id="c" width="360" height="640"></canvas>
-<div id="caption">A FLOWER FOR YOU ♥</div>
+<header>
+<div class="flower">🌷💗🌷</div>
+<h1>For My Beautiful Love</h1>
+<div class="sub">A little world made just for you.</div>
+</header>
+
+<nav>
+<button class="active" onclick="show(0)">My Love</button>
+<button onclick="show(1)">Reasons</button>
+<button onclick="show(2)">My Promise</button>
+<button onclick="show(3)">Forever</button>
+</nav>
+
+<main>
+<section class="page active">
+<div class="flower">💐</div>
+<h2>To The Love Of My Life</h2>
+<p>
+If I could give you one thing in this world,
+I would give you the ability to see yourself
+through my eyes. Only then would you realize
+how special and beautiful you are to me.
+</p>
+<p class="quote">"You are my favorite person, my sweetest dream, and my happiest thought."</p>
+<div class="heart">♥</div>
+<button class="next" onclick="show(1)">Next Surprise →</button>
+</section>
+
+<section class="page">
+<div class="flower">💕</div>
+<h2>Reasons Why I Love You</h2>
+<p>
+I love your smile because it makes my day brighter.<br>
+I love your voice because it brings me peace.<br>
+I love your heart because it is precious to me.<br>
+I love your presence because everything feels better with you.
+</p>
+<p class="quote">
+"And even if I had a thousand reasons to choose,
+I would choose you every single time."
+</p>
+<button class="next" onclick="show(2)">Next Surprise →</button>
+</section>
+
+<section class="page">
+<div class="flower">💍</div>
+<h2>My Promise To You</h2>
+<p>
+I promise to respect you, appreciate you,
+listen to you, and stand beside you through
+the beautiful and difficult days.
+</p>
+<p>
+I don't promise that every day will be perfect.
+I promise that you will never have to question
+how much you mean to me.
+</p>
+<p class="quote">"My heart will always have a place for you."</p>
+<button class="next" onclick="show(3)">One Last Surprise →</button>
+</section>
+
+<section class="page">
+<div class="flower">🌹❤️🌹</div>
+<h2>My Forever</h2>
+<p>
+I don't want a love that lasts for a moment.
+I want a love that grows with time,
+a thousand memories, endless laughter,
+and a lifetime of choosing each other.
+</p>
+<p class="quote">
+"If I had to live my life all over again,
+I would still search for you,
+and I would still choose you."
+</p>
+<h2>I LOVE YOU ❤️</h2>
+<p>Forever yours, with all my heart.</p>
+<button class="next" onclick="show(0)">Read Again ↻</button>
+</section>
+</main>
+
+<footer>
+Made with love, just for you <span class="sparkle">♥</span>
+</footer>
+
 <script>
-const c=document.getElementById('c');
-const x=c.getContext('2d');
-const W=360,H=640;
-let t=0;
-
-const flowers=[
-[-90,205,0.82],[-55,155,0.95],[-20,190,0.92],
-[15,125,1.02],[52,175,0.95],[88,145,0.9],
-[-72,265,0.85],[-32,270,1.05],[10,245,1.0],
-[52,255,0.96],[82,215,0.85],[0,105,0.8]
-];
-
-const petals=Array.from({length:45},()=>({
-x:Math.random()*360,y:Math.random()*640,
-s:1+Math.random()*3,v:.4+Math.random()*1.2,
-p:Math.random()*6.28
-}));
-
-function polygon(points,fill,stroke){
-x.beginPath();x.moveTo(...points[0]);
-points.slice(1).forEach(p=>x.lineTo(...p));
-x.closePath();x.fillStyle=fill;x.fill();
-if(stroke){x.strokeStyle=stroke;x.stroke()}
+function show(n){
+let pages=document.querySelectorAll('.page');
+let buttons=document.querySelectorAll('nav button');
+pages.forEach((p,i)=>p.classList.toggle('active',i===n));
+buttons.forEach((b,i)=>b.classList.toggle('active',i===n));
+window.scrollTo({top:0,behavior:'smooth'});
 }
-
-function tulip(px,py,s,phase){
-x.save();x.translate(px,py);x.scale(s,s);
-let sway=Math.sin(t*.025+phase)*3;
-x.translate(sway,0);
-
-// stem
-x.strokeStyle='#31552d';x.lineWidth=5;
-x.beginPath();x.moveTo(0,15);x.quadraticCurveTo(5,95,0,205);x.stroke();
-
-// leaves
-x.fillStyle='#345c32';
-x.beginPath();x.moveTo(0,130);
-x.quadraticCurveTo(-45,85,-48,115);
-x.quadraticCurveTo(-25,150,0,163);x.fill();
-x.beginPath();x.moveTo(0,160);
-x.quadraticCurveTo(40,105,48,125);
-x.quadraticCurveTo(35,165,0,181);x.fill();
-
-// flower shadow
-x.fillStyle='#391b26';
-x.beginPath();x.ellipse(0,5,37,14,0,0,Math.PI*2);x.fill();
-
-// back petals
-let g=x.createLinearGradient(0,-65,0,20);
-g.addColorStop(0,'#b94361');g.addColorStop(1,'#ef8099');
-x.fillStyle=g;
-for(let a of [-1,1]){
-x.beginPath();
-x.moveTo(0,12);
-x.bezierCurveTo(a*12,-15,a*22,-66,a*28,-66);
-x.bezierCurveTo(a*47,-48,a*37,-5,0,12);
-x.fill();
-}
-
-// middle petals
-let m=x.createLinearGradient(-20,-65,20,15);
-m.addColorStop(0,'#ffb1c1');
-m.addColorStop(.55,'#ed7895');
-m.addColorStop(1,'#a93858');
-x.fillStyle=m;
-x.beginPath();
-x.moveTo(-5,15);
-x.bezierCurveTo(-32,-7,-31,-60,-12,-72);
-x.bezierCurveTo(-3,-77,2,-43,0,-23);
-x.bezierCurveTo(4,-57,14,-80,24,-65);
-x.bezierCurveTo(39,-37,23,-1,5,15);
-x.fill();
-
-// front petal
-let f=x.createLinearGradient(-15,-65,12,15);
-f.addColorStop(0,'#ffc0cd');
-f.addColorStop(.5,'#f28ba4');
-f.addColorStop(1,'#c94d6e');
-x.fillStyle=f;
-x.beginPath();
-x.moveTo(-16,12);
-x.bezierCurveTo(-28,-20,-15,-62,-2,-62);
-x.bezierCurveTo(9,-60,15,-25,16,12);
-x.quadraticCurveTo(0,22,-16,12);x.fill();
-
-// highlights
-x.strokeStyle='rgba(255,220,225,.35)';
-x.lineWidth=2;
-x.beginPath();x.moveTo(-10,-49);x.quadraticCurveTo(-17,-23,-8,-8);x.stroke();
-x.restore();
-}
-
-function draw(){
-t++;
-x.fillStyle='#080604';x.fillRect(0,0,W,H);
-
-// background glow
-let glow=x.createRadialGradient(180,260,10,180,280,250);
-glow.addColorStop(0,'rgba(105,49,40,.25)');
-glow.addColorStop(1,'rgba(0,0,0,0)');
-x.fillStyle=glow;x.fillRect(0,0,W,H);
-
-// floating petals
-petals.forEach(p=>{
-p.y-=p.v;
-p.x+=Math.sin(t*.018+p.p)*.5;
-if(p.y<0){p.y=650;p.x=Math.random()*360}
-x.fillStyle='rgba(245,133,160,.65)';
-x.save();x.translate(p.x,p.y);x.rotate(t*.01+p.p);
-x.fillRect(-p.s,-p.s/2,p.s*2,p.s);x.restore();
-});
-
-// bouquet stems
-x.save();x.translate(180,0);
-flowers.forEach((a,i)=>{
-let bx=a[0],by=a[1],s=a[2];
-x.strokeStyle='#34502b';x.lineWidth=5;
-x.beginPath();x.moveTo(bx,by+25);x.quadraticCurveTo(bx*.3,410,0,515);x.stroke();
-});
-x.restore();
-
-// flowers
-flowers.forEach((a,i)=>{
-tulip(180+a[0],a[1],a[2],i);
-});
-
-// bouquet wrapper
-x.save();
-let paper=x.createLinearGradient(80,0,280,0);
-paper.addColorStop(0,'#9b805c');
-paper.addColorStop(.25,'#e3cda5');
-paper.addColorStop(.55,'#b79b73');
-paper.addColorStop(.85,'#f0dbb4');
-paper.addColorStop(1,'#806849');
-
-polygon([[65,220],[295,220],[232,515],[180,570],[128,515]],paper,'#d5bc91');
-polygon([[65,220],[105,250],[165,540],[128,515]],'rgba(255,255,255,.13)');
-polygon([[295,220],[255,250],[195,540],[232,515]],'rgba(75,45,25,.22)');
-
-// paper texture
-for(let i=0;i<22;i++){
-x.strokeStyle='rgba(255,239,205,.14)';
-x.lineWidth=1;
-x.beginPath();x.moveTo(75+i*10,230);
-x.lineTo(130+i*3,520);x.stroke();
-}
-
-// ribbon
-x.fillStyle='#87404b';
-x.beginPath();x.ellipse(180,526,72,18,0,0,Math.PI*2);x.fill();
-polygon([[171,525],[117,502],[120,542],[169,535]],'#a94f61');
-polygon([[189,525],[240,500],[238,550],[193,538]],'#a94f61');
-polygon([[171,531],[150,618],[162,625],[187,533]],'#c66a7a');
-polygon([[190,531],[230,615],[242,609],[200,526]],'#b65b6c');
-x.fillStyle='#d78a94';
-x.beginPath();x.ellipse(180,526,14,12,.2,0,Math.PI*2);x.fill();
-x.restore();
-
-// sparkle
-for(let i=0;i<9;i++){
-let sx=35+(i*47)%290;
-let sy=160+(i*83)%390;
-let a=.35+.45*Math.sin(t*.04+i);
-x.fillStyle=`rgba(255,225,207,${a})`;
-x.fillRect(sx,sy,2,2);
-x.fillRect(sx-3,sy+1,8,1);
-x.fillRect(sx,sy-3,1,8);
-}
-
-// title glow
-x.font='bold 12px Georgia';
-x.textAlign='center';
-x.fillStyle='rgba(255,190,205,.8)';
-x.fillText('♥  MADE WITH LOVE  ♥',180,610);
-
-requestAnimationFrame(draw);
-}
-draw();
 </script>
 </body>
 </html>
