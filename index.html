@@ -2,161 +2,235 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For My Love ❤️</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMAL — A Universe of Love</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;background:#090509;color:#fff;
-font-family:Georgia,serif;text-align:center;
-min-height:100vh;overflow-x:hidden;
-}
-header{padding:28px 12px 10px}
-h1{color:#ffabc5;font-size:30px;text-shadow:0 0 18px #f47ca7}
-.sub{color:#d5a6b5;font-style:italic}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;padding:15px 8px}
-nav button{
-background:#281522;color:#f5b5cb;border:1px solid #82465e;
-border-radius:22px;padding:11px 14px;font-size:12px;
-}
-nav button.active{background:#a83f68;color:white}
-main{max-width:520px;margin:15px auto;padding:15px}
-.page{
-display:none;background:linear-gradient(145deg,#25121f,#100a12);
-border:1px solid #744056;border-radius:22px;
-padding:30px 20px;min-height:350px;
-box-shadow:0 0 30px #66203c44;
-animation:appear .5s;
-}
-.page.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.flower{font-size:65px;margin:12px}
-h2{color:#ffabc5;font-size:26px}
-p{color:#f2dce5;font-size:17px;line-height:1.9}
-.quote{color:#ffb7cd;font-style:italic;font-size:19px}
-.heart{color:#ff719e;font-size:30px}
-.next{
-background:#ad426d;color:white;border:0;border-radius:25px;
-padding:12px 28px;margin-top:20px;font-size:15px;
-}
-footer{color:#b78c9e;padding:25px;font-size:13px}
-.sparkle{color:#ff9fbd}
+body{margin:0;background:#080d22;color:white;font-family:Georgia,serif;overflow-x:hidden}
+#world{position:fixed;inset:0;z-index:0}
+.overlay{position:relative;z-index:2;min-height:100vh;pointer-events:none}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px}
+.kicker{color:#d7baff;letter-spacing:7px;font-size:11px}
+h1{font-size:clamp(65px,17vw,110px);margin:20px 0;color:#e1caff;letter-spacing:12px;text-shadow:0 0 30px #a77cff,0 0 75px #6448c8}
+h2{color:#e5ccff;font-size:30px}
+p{color:#d0d4ed;line-height:2;font-size:17px}
+.tag{letter-spacing:3px;color:#f0d6a3;font-size:12px}
+.btn{pointer-events:auto;background:linear-gradient(120deg,#7954ba,#d18bc6);border:1px solid #ead1ff;color:white;padding:15px 28px;border-radius:40px;font-size:15px;margin-top:25px}
+.section{max-width:560px;margin:0 auto;padding:90px 25px;text-align:center;pointer-events:none}
+.panel{background:#111934c9;border:1px solid #7767a6;border-radius:24px;padding:30px 22px;box-shadow:0 0 50px #5641a322}
+.emoji{font-size:45px}
+#secret{display:none}
+footer{text-align:center;color:#b8acd9;padding:35px;letter-spacing:3px;font-size:11px}
 </style>
 </head>
 <body>
-<header>
-<div class="flower">🌷💗🌷</div>
-<h1>For My Beautiful Love</h1>
-<div class="sub">A little world made just for you.</div>
-</header>
-
-<nav>
-<button class="active" onclick="show(0)">My Love</button>
-<button onclick="show(1)">Reasons</button>
-<button onclick="show(2)">My Promise</button>
-<button onclick="show(3)">Forever</button>
-</nav>
-
-<main>
-<section class="page active">
-<div class="flower">💐</div>
-<h2>To The Love Of My Life</h2>
-<p>
-If I could give you one thing in this world,
-I would give you the ability to see yourself
-through my eyes. Only then would you realize
-how special and beautiful you are to me.
-</p>
-<p class="quote">"You are my favorite person, my sweetest dream, and my happiest thought."</p>
-<div class="heart">♥</div>
-<button class="next" onclick="show(1)">Next Surprise →</button>
+<div id="world"></div>
+<div class="overlay">
+<section class="hero">
+<div class="kicker">A WORLD CREATED FOR ONE SOUL</div>
+<h1>AMAL</h1>
+<div class="tag">MY STAR · MY DESTINY · MY LOVE</div>
+<p>Somewhere in this endless universe,<br>my heart found its favorite person.</p>
+<button class="btn" onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})">ENTER OUR UNIVERSE ✨</button>
 </section>
 
-<section class="page">
-<div class="flower">💕</div>
-<h2>Reasons Why I Love You</h2>
+<section class="section" id="journey">
+<div class="panel">
+<div class="emoji">🌙</div>
+<h2>Dear Amal</h2>
 <p>
-I love your smile because it makes my day brighter.<br>
-I love your voice because it brings me peace.<br>
-I love your heart because it is precious to me.<br>
-I love your presence because everything feels better with you.
+Before you, the stars were just lights in the sky.
+Then you came into my life,
+and suddenly everything had a beautiful meaning.
 </p>
-<p class="quote">
-"And even if I had a thousand reasons to choose,
-I would choose you every single time."
-</p>
-<button class="next" onclick="show(2)">Next Surprise →</button>
-</section>
-
-<section class="page">
-<div class="flower">💍</div>
-<h2>My Promise To You</h2>
-<p>
-I promise to respect you, appreciate you,
-listen to you, and stand beside you through
-the beautiful and difficult days.
-</p>
-<p>
-I don't promise that every day will be perfect.
-I promise that you will never have to question
-how much you mean to me.
-</p>
-<p class="quote">"My heart will always have a place for you."</p>
-<button class="next" onclick="show(3)">One Last Surprise →</button>
-</section>
-
-<section class="page">
-<div class="flower">🌹❤️🌹</div>
-<h2>My Forever</h2>
-<p>
-I don't want a love that lasts for a moment.
-I want a love that grows with time,
-a thousand memories, endless laughter,
-and a lifetime of choosing each other.
-</p>
-<p class="quote">
-"If I had to live my life all over again,
-I would still search for you,
-and I would still choose you."
-</p>
-<h2>I LOVE YOU ❤️</h2>
-<p>Forever yours, with all my heart.</p>
-<button class="next" onclick="show(0)">Read Again ↻</button>
-
-<button class="next" onclick="document.getElementById('surprise').style.display='block';this.style.display='none'">
-Will You Stay With Me Forever? 💍
-</button>
-
-<div id="surprise" style="display:none;margin-top:25px">
-<h2>You Are My Forever ❤️</h2>
-<p>
-I don't need a perfect world.
-I just need you in mine.
-You are my favorite chapter,
-my sweetest story, and my greatest blessing.
-</p>
-<p class="quote">
-No matter where life takes us,
-my heart will always choose you. 🌹
-</p>
-<div style="font-size:55px">💗🌷💗</div>
-<h2>I LOVE YOU FOREVER</h2>
+<p><i>You are the magic I never knew I was looking for.</i></p>
 </div>
 </section>
-</main>
 
-<footer>
-Made with love, just for you <span class="sparkle">♥</span>
-</footer>
+<section class="section">
+<div class="panel">
+<div class="emoji">🌸</div>
+<h2>In Every Universe</h2>
+<p>
+If there were a million universes,
+a million different stories,
+and a million different lives,
+I would still hope to find you in every one.
+</p>
+<p><i>My favorite place is wherever you are.</i></p>
+</div>
+</section>
 
+<section class="section">
+<div class="panel">
+<div class="emoji">🦋</div>
+<h2>A Promise From My Heart</h2>
+<p>
+I want to be there for your smiles,
+your dreams, and your quiet moments.
+I want us to grow together,
+one beautiful memory at a time.
+</p>
+<p><i>I choose you, today and every tomorrow.</i></p>
+</div>
+</section>
+
+<section class="section">
+<div class="panel">
+<div class="emoji">💌</div>
+<h2>One Last Secret</h2>
+<p>There is something I have been wanting to tell you...</p>
+<button class="btn" onclick="document.getElementById('secret').style.display='block';this.style.display='none'">UNLOCK MY HEART ❤️</button>
+<div id="secret">
+<h2>AMAL, YOU ARE MY UNIVERSE</h2>
+<p>
+You are not just a part of my story.
+You are the reason I want every chapter to be beautiful.
+Thank you for being you.
+</p>
+<div class="emoji">🌌💜🌷</div>
+<h2>FOREVER WITH LOVE</h2>
+<p>From my heart, to yours.</p>
+</div>
+</div>
+</section>
+<footer>ONE UNIVERSE · TWO HEARTS · ENDLESS LOVE</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
-function show(n){
-let pages=document.querySelectorAll('.page');
-let buttons=document.querySelectorAll('nav button');
-pages.forEach((p,i)=>p.classList.toggle('active',i===n));
-buttons.forEach((b,i)=>b.classList.toggle('active',i===n));
-window.scrollTo({top:0,behavior:'smooth'});
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x080d22);
+scene.fog=new THREE.FogExp2(0x080d22,.025);
+
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100);
+camera.position.set(0,1,11);
+
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+document.getElementById('world').appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0x9cafff,1.5));
+const moonLight=new THREE.PointLight(0xaaaaff,100,35);
+moonLight.position.set(0,5,-2);scene.add(moonLight);
+
+const moon=new THREE.Mesh(
+ new THREE.SphereGeometry(1.15,48,48),
+ new THREE.MeshStandardMaterial({
+ color:0xe1dcff,emissive:0x9999ff,
+ emissiveIntensity:.55,roughness:.3
+ })
+);
+moon.position.set(0,4,-5);
+scene.add(moon);
+
+const garden=new THREE.Group();
+scene.add(garden);
+
+const colors=[0xc18bff,0xe7a5e8,0x9eabff,0xffc3dc,0xbca4ff];
+const flowers=[];
+const petalMat=colors.map(c=>new THREE.MeshStandardMaterial({
+ color:c,emissive:c,emissiveIntensity:.12,roughness:.35,
+ side:THREE.DoubleSide
+}));
+const stemMat=new THREE.MeshStandardMaterial({color:0x397e69});
+
+function flower(x,y,z,s,i){
+ const group=new THREE.Group();
+ group.position.set(x,y,z);
+ garden.add(group);
+ const center=new THREE.Mesh(
+  new THREE.SphereGeometry(.13*s,16,12),
+  new THREE.MeshStandardMaterial({color:0xffd995,emissive:0x80522a})
+ );
+ group.add(center);
+ for(let j=0;j<8;j++){
+  const a=j*Math.PI/4;
+  const p=new THREE.Mesh(
+   new THREE.SphereGeometry(1,18,14),petalMat[i%colors.length]
+  );
+  p.scale.set(.18*s,.46*s,.10*s);
+  p.position.set(Math.cos(a)*.23*s,Math.sin(a)*.23*s,0);
+  p.rotation.z=a-Math.PI/2;
+  group.add(p);
+ }
+ const stem=new THREE.Mesh(
+  new THREE.CylinderGeometry(.025*s,.045*s,1.7*s,8),
+  stemMat
+ );
+ stem.position.y=-.95*s;
+ group.add(stem);
+ flowers.push({group,phase:Math.random()*7});
 }
+
+for(let i=0;i<48;i++){
+ const x=(Math.random()-.5)*17;
+ const y=-1.5+Math.random()*5;
+ const z=-2-Math.random()*9;
+ flower(x,y,z,.25+Math.random()*.5,i);
+}
+
+const starsGeo=new THREE.BufferGeometry();
+const starArray=[];
+for(let i=0;i<1800;i++){
+ starArray.push(
+  (Math.random()-.5)*35,
+  (Math.random()-.5)*25,
+  -Math.random()*25
+ );
+}
+starsGeo.setAttribute('position',new THREE.Float32BufferAttribute(starArray,3));
+const stars=new THREE.Points(starsGeo,
+ new THREE.PointsMaterial({color:0xe3d5ff,size:.045})
+);
+scene.add(stars);
+
+const butterflies=[];
+for(let i=0;i<18;i++){
+ const b=new THREE.Group();
+ const mat=new THREE.MeshBasicMaterial({color:0xf2a9ed});
+ for(let side of [-1,1]){
+  const wing=new THREE.Mesh(new THREE.SphereGeometry(1,12,10),mat);
+  wing.scale.set(.13,.20,.035);
+  wing.position.x=side*.10;
+  b.add(wing);
+ }
+ b.position.set((Math.random()-.5)*12,Math.random()*7-1,-2-Math.random()*6);
+ scene.add(b);
+ butterflies.push({b,phase:Math.random()*8});
+}
+
+const clock=new THREE.Clock();
+function animate(){
+ requestAnimationFrame(animate);
+ const t=clock.getElapsedTime();
+ moon.position.y=4+Math.sin(t*.4)*.15;
+ moon.rotation.y=t*.08;
+ garden.rotation.y=Math.sin(t*.2)*.08;
+ flowers.forEach(f=>{
+  f.group.rotation.z=Math.sin(t+f.phase)*.08;
+  f.group.rotation.y=Math.sin(t*.7+f.phase)*.12;
+ });
+ butterflies.forEach(o=>{
+  o.b.position.y+=Math.sin(t*2+o.phase)*.004;
+  o.b.position.x+=Math.cos(t+o.phase)*.004;
+  o.b.rotation.y=Math.sin(t*4+o.phase)*.4;
+ });
+ stars.rotation.y=t*.008;
+ camera.position.x=Math.sin(t*.12)*.3;
+ camera.lookAt(0,1,0);
+ renderer.render(scene,camera);
+}
+animate();
+
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
 </script>
 </body>
 </html>
